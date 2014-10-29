@@ -1,5 +1,10 @@
 # How to make a new Package
 
+## Introduction
+
+This is a way too short guide for creating debian source packages. Debian source packages are a set of files, consisting a the original source package tarball and a set of debian files which contain metainformation on how to compile and patch the source tarball to get it compiling on a fresh Ubuntu system resulting in a binary Debian package. This source package is then uploaded to the Launchpad PPA build farm, where it is build. If the build is succesful it will be published on a public apt repository.
+
+
 ## Preparations
 
 ### Location
