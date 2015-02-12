@@ -54,7 +54,17 @@ Host files can be exposed to the container using `--volume/-v`
 
 ### Container Z - Container C
 
+Container Z can access files inside a volume of **Container C** using the `--volumes-from` flag. The HOSTNAME variable inside a container is set to the container ID, so you can attach the volume like this: 
+
+```
+docker run -ti --volumes-from=$HOSTNAME ubuntu bash
+```
+
+It is necessary that the files you want to access are inside a volume. This volume should be defined during startup of **Container C**.
+
 ### Container Z -> Host
+
+**Container Z** can just access any file on the host equal to how **Container C** can access files on the host using the `--volume` flag.
 
 ### Host -> Container Z
 
