@@ -17,6 +17,18 @@ A container can spawn new containers. The container needs to install the docker 
 * /var/run/docker.pid
 * /var/run/docker.sock
 * /var/lib/docker
+
+Example:
+```
+docker run -ti \
+		-v /var/run/docker.pid:/var/run/docker.pid \
+		-v /var/run/docker.sock:/var/run/docker.sock \
+		-v /var/lib/docker:/var/lib/docker \
+		radioastro/docker \
+		bash
+```
+
+**note**: the docker version on the host and in container C need to match.
  
 
 
