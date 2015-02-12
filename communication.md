@@ -113,7 +113,7 @@ You need to figure out what the IP address is of the new container, since the ho
 
 ```
 $ CID=$(docker run -d -p 80:80 radioastro/iipsrv-astro)
-$ docker inspect $CID | grep IPAddress
+$ docker inspect --format '{{ .NetworkSettings.IPAddress }}' $CID
 ```
 ### Container Z - Container C
 
