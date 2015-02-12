@@ -14,6 +14,7 @@ This page describes the layout of a simulation container.
   bound into the container at runtime.
 * The paramaters file is a json file, which contain nested structures. The root structure should be a
   dictionary/mapping where the key is the parameter to set and the value.
+* Simulator Dockerfile should be in public repository and buildable without intervention.
 
 
 
