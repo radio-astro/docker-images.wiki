@@ -60,7 +60,7 @@ RUN apt-get install -yq lxc-docker
 
 ### Host -> Container C
 
-Using the `--volume/-v` flag a user can bid a volume to the Container C. Files written by the container can then be accessed by the Host. 
+Using the `--volume/-v` flag a user can bind a volume to the Container C. Files written by the container can then be accessed by the Host. 
 
 You can also copy a file from the container (running or not):
 
@@ -71,6 +71,8 @@ You can also copy a file from the container (running or not):
 Host files can be exposed to the container using `--volume/-v`
 
 ### Container C - Container Z
+
+Container C can access files in Container Z the same way as the Host can access Container C (using  `--volume` or `cp`)
 
 ### Container Z - Container C
 
@@ -87,6 +89,8 @@ It is necessary that the files you want to access are inside a volume. This volu
 **Container Z** can just access any file on the host equal to how **Container C** can access files on the host using the `--volume` flag.
 
 ### Host -> Container Z
+
+Container C can access files in Container Z the same way as the Host can access Container C (using  `--volume` or `cp`)
 
 
 ## Network based
