@@ -79,6 +79,8 @@ It is necessary that the files you want to access are inside a volume. This volu
 
 ### Container Z - Container C
 
+docker run -ti  --link=$HOSTNAME:container_C ubuntu bash
+
 ### Container Z -> Host
 
 ### Host -> Container Z
