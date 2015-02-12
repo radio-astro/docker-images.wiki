@@ -15,7 +15,7 @@ To connect on file level folders need to be mounted or docker volumes need to be
 
 To communicate on network level ports need to be exposed and containers need to be linked.
 
-# note
+# Starting containers
 
 A container can spawn new containers. The container needs to install the docker client and the user needs to bind these Host files and folders to the container:
 
@@ -36,15 +36,9 @@ docker run -ti \
 Example docker file:
 ```
 FROM ubuntu:14.04
-MAINTAINER gijs@pythonic.nl
-
 RUN apt-get update && apt-get install -yq apt-transport-https
-
-RUN apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 \
-  --recv-keys 36A1D7869245C8950F966E92D8576A8BA88D21E9
-
+RUN apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv-keys 36A1D7869245C8950F966E92D8576A8BA88D21E9
 ADD docker.list /etc/apt/sources.list.d/docker.list
-
 RUN apt-get update
 RUN apt-get install -yq lxc-docker
 ```
