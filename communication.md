@@ -111,9 +111,10 @@ export ports on the container using `-p` or `-P`
 
 You need to figure out what the IP address is of the new container, since the hosts file is not updated:
 
+```
 $ CID=$(docker run -d -p 80:80 radioastro/iipsrv-astro)
 $ docker inspect $CID | grep IPAddress
-
+```
 ### Container Z - Container C
 
 ```
