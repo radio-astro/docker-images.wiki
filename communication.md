@@ -1,3 +1,8 @@
+# Introduction
+
+We are building complex computational pipelines, and we often want to start containers from containers. This document describes how to get data in and out of these containers.
+
+
 # Elements
 
 * **Host** - A system with docker installed, hosting containers
@@ -28,9 +33,24 @@ docker run -ti \
 		bash
 ```
 
+Example docker file:
+```
+FROM ubuntu:14.04
+MAINTAINER gijs@pythonic.nl
+
+RUN apt-get update && apt-get install -yq apt-transport-https
+
+RUN apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 \
+  --recv-keys 36A1D7869245C8950F966E92D8576A8BA88D21E9
+
+ADD docker.list /etc/apt/sources.list.d/docker.list
+
+RUN apt-get update
+RUN apt-get install -yq lxc-docker
+```
+
 **note**: the docker version on the host and in container C need to match.
  
-
 
 # Communication
 
@@ -71,18 +91,37 @@ It is necessary that the files you want to access are inside a volume. This volu
 
 ## Network based
 
+
+**A** -> **B** means **A** accesses a TCP or UDP socket on **B**
 ### Host -> Container C
+
+expose a service on the docker0 interface
+
+http://stackoverflow.com/questions/17770902/forward-host-port-to-docker-container
 
 ### Container C -> Host
 
+export ports on the container using `-p` or `-P`
+
 ### Container C - Container Z
+
+You need to figure out what the IP address is of the new container, since the hosts file is not updated:
+
+$ CID=$(docker run -d -p 80:80 radioastro/iipsrv-astro)
+$ docker inspect $CID | grep IPAddress
 
 ### Container Z - Container C
 
+```
 docker run -ti  --link=$HOSTNAME:container_C ubuntu bash
+```
 
 ### Container Z -> Host
 
+expose a service on the docker0 interface
+
+http://stackoverflow.com/questions/17770902/forward-host-port-to-docker-container
+
 ### Host -> Container Z
 
-
+export ports on the container using `-p` or `-P`
